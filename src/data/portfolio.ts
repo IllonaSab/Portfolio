@@ -33,12 +33,13 @@ export interface StackCategory {
 export const PROFILE = {
   name: "Illona Saboundjian",
   role: "Développeuse Full Stack React / Node.js / PostgreSQL",
-  availability: "Disponible immédiatement - CDI - Mobile (Permis B, véhiculée)",
+  availability:
+    " Disponible immédiatement CDI/CDD - Mobile en Île-de-France et en région.",
   location: "Île-de-France / Mobile (Morsang-sur-Orge, 91)",
   heroHeadline:
     "Je conçois des applications web et mobiles robustes, de l'architecture API à l'interface utilisateur.",
   heroSubheadline:
-    "Développeuse Full Stack React / Node.js diplômée d'un Mastère (RNCP 39583) avec un parcours alliant systèmes industriels et ingénierie logicielle chez Esme Solutions.",
+    "Développeuse Full Stack React / Node.js diplômée d'un Mastère (RNCP Niveau 7) avec un parcours alliant systèmes industriels et ingénierie logicielle chez Esme Solutions.",
   email: "sabouillona@gmail.com",
   github: "https://github.com/IllonaSab",
   linkedin: "https://www.linkedin.com/in/illona-saboundjian/",
