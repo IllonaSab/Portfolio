@@ -37,8 +37,7 @@ export default function Hero() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-4">
             <p className="md:col-span-7 text-base sm:text-lg text-[#52525B] leading-relaxed">
-              Diplômée d&apos;un Master Full Stack (RNCP Niveau 7) avec 3 ans d&apos;expérience en entreprise chez Esmé Solutions. Je conçois des applications web et mobiles fluides, de l&apos;architecture API jusqu&apos;aux micro-interactions.
-            </p>
+             Développeuse Full Stack & Mobile avec 3 ans d&apos;expérience (React.js, Node.js, PostgreSQL) et automatisation par l&apos;IA (temps de production divisé par 3). Disponible immédiatement - Mobile en Île-de-France et en région.            </p>
 
             <div className="md:col-span-5 flex flex-wrap md:justify-end items-center gap-3">
               <a
