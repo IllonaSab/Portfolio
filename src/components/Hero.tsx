@@ -22,11 +22,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2.5 text-xs font-medium tracking-wide text-[#52525B] mb-8">
-            <span className="h-2 w-2 rounded-full bg-[#C46851]" />
+          <div className="inline-flex items-center gap-2 ...">
+            <span className="w-2 h-2 rounded-full bg-[#C46851]" />
             <span>{PROFILE.availability}</span>
-            <span className="text-[#C7BEB2]">-</span>
-            <span>{PROFILE.location}</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#18181B] leading-[1.12] mb-8">
