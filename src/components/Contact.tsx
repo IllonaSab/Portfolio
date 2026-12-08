@@ -24,7 +24,7 @@ export default function Contact() {
           Discutons !
         </h2>
         <p className="text-base text-[#52525B] max-w-xl mb-8 leading-relaxed">
-          Disponible immédiatement en CDI/CDD {PROFILE.location}. Copiez mon adresse e-mail ou retrouvez mon parcours complet ci-dessous.
+          Disponible immédiatement en CDI/CDD . Copiez mon adresse e-mail ou retrouvez mon parcours complet ci-dessous.
         </p>
 
         <div className="flex flex-wrap items-center gap-4 mb-12">
@@ -65,12 +65,7 @@ export default function Contact() {
             className="inline-flex items-center gap-2 hover:text-[#C46851] transition-colors"
           >
             <span>Télécharger le CV</span>
-            <img
-              src="/fleche.svg"
-              alt=""
-              aria-hidden="true"
-              className="w-3 h-3 object-contain -rotate-90"
-            />
+            <img src="/fleche.svg" alt="" aria-hidden="true" className="w-3 h-3 object-contain rotate-180" />
           </a>
         </div>
       </div>

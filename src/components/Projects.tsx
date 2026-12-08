@@ -1,183 +1,201 @@
-"use client";
+import React from "react";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { PROJECTS } from "@/data/portfolio";
-
-const PROJECT_BACKGROUNDS: Record<string, { src: string; darkText: boolean }> = {
-  healis: { src: "/healis.svg", darkText: true },
-  "esme-ai": { src: "/streaming.svg", darkText: true },
-  ticketing: { src: "/ticketing.svg", darkText: false },
-  marketium: { src: "/marketium.svg", darkText: true },
-};
+const PROJECTS = [
+  {
+    id: "esme-ai",
+    category: "Projet Pro · Esme Solutions",
+    isPro: true,
+    title: "Agents IA — Automatisation GTB",
+    subtitle: "Outils internes de génération technique",
+    description:
+      "Conception et déploiement de deux agents IA sous Microsoft Copilot Studio (via prompts structurés et validation JSON) pour automatiser la création de vues techniques et synoptiques animés.",
+    image: "/copilot.png",
+    macros: ["75% Prompt & IA", "25% Structuration JSON"],
+    benefits: [
+      "Temps de production divisé par 3 pour les équipes terrain",
+      "Validation stricte des sorties par schémas JSON",
+      "Documentation technique et formation des utilisateurs",
+    ],
+    ingredients: ["Copilot Studio", "JSON Schema", "Prompt Engineering", "GTB / GSI"],
+  },
+  {
+    id: "healis",
+    category: "Projet Perso & Scolaire",
+    title: "Healis",
+    subtitle: "Application mobile de suivi émotionnel et nutritionnel",
+    description:
+      "Application mobile dédiée à l'accompagnement des personnes en rétablissement de TCA : suivi des repas et des émotions, analyse IA bienveillante et architecture monorepo testée.",
+    image: "/healis.png",
+    githubUrl: "https://github.com/IllonaSab/Healis_IS",
+    macros: ["45% Back-End & Tests", "40% Mobile", "15% IA"],
+    benefits: [
+      "Architecture monorepo (Expo SDK 54 + API REST Express 5 & Prisma 7)",
+      "Authentification sécurisée JWT et base relationnelle PostgreSQL 17",
+      "14 tests automatisés avec Jest, pipeline CI/CD GitHub Actions et déploiement Render",
+    ],
+    ingredients: [
+      "React Native",
+      "Expo",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Mistral AI",
+      "Jest",
+    ],
+  },
+  {
+    id: "ticketing",
+    category: "Projet Scolaire",
+    title: "Ticketing Tool",
+    subtitle: "Gestion de tickets inspirée de GitHub Issues",
+    description:
+      "Application full stack de suivi de tickets avec rendu côté serveur (SSR), mutations via Server Actions, tableau de bord analytique et filtres multicritères.",
+    image: "/ticketing.svg",
+    githubUrl: "https://github.com/IllonaSab/TicketingTool",
+    macros: ["65% Front-End & SSR", "35% Back-End & Auth"],
+    benefits: [
+      "Architecture sans fetch client : chargement SSR et mutations via Server Actions",
+      "Authentification Strapi 5 avec JWT stocké en cookie HTTPOnly et middleware de protection",
+      "Tableau de bord avec graphiques Recharts, validation Zod et filtres par statut et label",
+    ],
+    ingredients: ["Next.js", "React", "TypeScript", "Strapi", "Sass", "Zod", "Recharts", "SQLite"],
+  },
+  {
+    id: "marketium",
+    category: "Projet Scolaire",
+    title: "Marketium",
+    subtitle: "Plateforme éditoriale connectée en GraphQL",
+    description:
+      "Application web développée sous Angular 21 lors d'un workshop front-end : navigation par catégories, articles dynamiques, pagination et espace membre complet.",
+    image: "/marketium.svg",
+    githubUrl: "https://github.com/IllonaSab/Marketium",
+    macros: ["70% Front-End & GraphQL", "30% Back-End & CMS"],
+    benefits: [
+      "Consommation de l'API GraphQL de Strapi 5 via Apollo Angular et RxJS",
+      "Articles avec slugs dynamiques, pagination et filtrage par catégorie",
+      "Parcours complet d'authentification (inscription, connexion, mot de passe oublié et profil /account)",
+    ],
+    ingredients: ["Angular", "TypeScript", "GraphQL", "Apollo", "RxJS", "Strapi", "SCSS", "SQLite"],
+  },
+  {
+    id: "portfolio",
+    category: "Projet Perso",
+    title: "Portfolio Personnel",
+    subtitle: "Identité visuelle & site vitrine",
+    description:
+      "Création complète de mon portfolio minimaliste pour présenter mon parcours, mes réalisations et mes compétences techniques.",
+    image: "/logo.svg",
+    githubUrl: "https://github.com/IllonaSab/Portfolio",
+    macros: ["90% Front-End", "10% Déploiement"],
+    benefits: [
+      "Direction artistique éditoriale (crème, anthracite, terracotta)",
+      "Intégration responsive avec Next.js et Tailwind CSS",
+      "Déploiement continu sur Vercel",
+    ],
+    ingredients: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+  },
+];
 
 export default function Projects() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeProject = PROJECTS[activeIndex];
-
-  const currentBg = PROJECT_BACKGROUNDS[activeProject.id] ?? {
-    src: "/healis.svg",
-    darkText: true,
-  };
-
   return (
-    <section id="projets" className="py-24 sm:py-32 px-6 border-b border-[#E2DBD0]">
+    <section id="projets" className="py-24 px-6 border-b border-[#E2DBD0] bg-[#F6F2EC]">
       <div className="max-w-5xl mx-auto">
         <div className="mb-14">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#C46851] mb-2">
-            Sélection de travaux
+            01 / Valeurs Techniques
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#18181B]">
-            Projets <span className="text-[#C46851]">choisis</span>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-[#18181B]">
+            La composition de mes <span className="text-[#C46851]">projets</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Liste interactive à gauche */}
-          <div className="lg:col-span-5 divide-y divide-[#E2DBD0] border-t border-b border-[#E2DBD0]">
-            {PROJECTS.map((project, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className="w-full text-left py-6 flex items-center justify-between gap-4 group cursor-pointer transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center gap-2.5 mb-1">
-                      <span className="text-xs text-[#71717A]">
-                        0{index + 1}
-                      </span>
-                      <span
-                        className={`text-[11px] font-medium ${
-                          project.featured ? "text-[#C46851]" : "text-[#71717A]"
-                        }`}
-                      >
-                        - {project.tag}
-                      </span>
-                    </div>
-                    <h3
-                      className={`text-xl sm:text-2xl font-bold transition-all duration-200 ${
-                        isActive
-                          ? "text-[#C46851] translate-x-1"
-                          : "text-[#18181B] group-hover:text-[#C46851]"
-                      }`}
-                    >
-                      {project.title}
-                    </h3>
-                    <p className="text-xs text-[#71717A] mt-1 line-clamp-1">
-                      {project.subtitle}
-                    </p>
-                  </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {PROJECTS.map((project) => (
+            <article
+              key={project.id}
+              className="rounded-3xl bg-[#FDFBF7] border border-[#E2DBD0] p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E2DBD0]">
                   <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all shrink-0 ${
-                      isActive
-                        ? "bg-[#C46851] border-[#C46851]"
-                        : "border-[#D4CCC0]"
+                    className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      project.isPro
+                        ? "bg-[#18181B] text-[#F6F2EC]"
+                        : "bg-[#C46851]/15 text-[#C46851]"
                     }`}
                   >
-                    <img
-                      src="/fleche.svg"
-                      alt=""
-                      aria-hidden="true"
-                      className={`w-3 h-3 object-contain rotate-180 transition-all ${
-                        isActive ? "invert" : "opacity-60"
-                      }`}
-                    />
+                    {project.category}
                   </span>
-                </button>
-              );
-            })}
-          </div>
 
-          {/* Panneau d'étude de cas dynamique à droite */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28 }}
-                className="rounded-[28px] bg-[#FCFBF9] border border-[#E2DBD0] overflow-hidden"
-              >
-                <div className="h-44 sm:h-52 w-full p-7 flex flex-col justify-between relative overflow-hidden">
-                  <img
-                    src={currentBg.src}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-
-                  <div className="flex items-center justify-between relative z-10">
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F6F2EC]/90 text-[#18181B]">
-                      0{activeIndex + 1} - {activeProject.tag}
-                    </span>
-
-                    <div className="flex items-center gap-2">
-                      {activeProject.githubUrl && (
-                        <a
-                          href={activeProject.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Code GitHub"
-                          className="p-2.5 rounded-full bg-[#F6F2EC]/90 hover:bg-[#F6F2EC] transition-colors"
-                        >
-                          <img
-                            src="/github.svg"
-                            alt="GitHub"
-                            className="w-4 h-4 object-contain"
-                          />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="relative z-10">
-                    <h3
-                      className={`text-2xl sm:text-3xl font-bold ${
-                        currentBg.darkText ? "text-[#18181B]" : "text-[#F6F2EC]"
-                      }`}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Code source GitHub de ${project.title}`}
+                      className="p-1.5 rounded-full hover:bg-[#F6F2EC] transition-opacity hover:opacity-75"
                     >
-                      {activeProject.title}
-                    </h3>
-                  </div>
+                      <img src="/github.svg" alt="" className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
 
-                <div className="p-7 sm:p-9">
-                  <p className="text-sm font-medium text-[#C46851] mb-3">
-                    {activeProject.subtitle}
-                  </p>
-                  <p className="text-[15px] text-[#27272A] leading-relaxed mb-6">
-                    {activeProject.description}
-                  </p>
+                <h3 className="text-2xl font-semibold text-[#18181B]">{project.title}</h3>
+                <p className="text-xs font-medium uppercase tracking-wide text-[#C46851] mt-0.5 mb-4">
+                  {project.subtitle}
+                </p>
 
-                  <ul className="space-y-2.5 mb-7 text-sm text-[#52525B]">
-                    {activeProject.highlights.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5">
-                        <span className="text-[#C46851] font-medium shrink-0">-</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="pt-5 border-t border-[#EFE9DF] flex flex-wrap gap-2">
-                    {activeProject.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs font-medium px-3 py-1 rounded-full bg-[#F6F2EC] text-[#3F3F46]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <div className="rounded-2xl bg-[#F6F2EC] border border-[#E2DBD0] p-4 mb-5 flex justify-center">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-32 w-full object-contain mix-blend-multiply"
+                  />
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+
+                <p className="text-sm text-[#3F3F46] mb-5 leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 py-3 mb-5 border-y border-[#E2DBD0]">
+                  {project.macros.map((macro) => (
+                    <span
+                      key={macro}
+                      className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#F6F2EC] text-[#18181B]"
+                    >
+                      {macro}
+                    </span>
+                  ))}
+                </div>
+
+                <ul className="space-y-1.5 mb-6 text-sm text-[#52525B]">
+                  {project.benefits.map((item) => (
+                    <li key={item}>
+                      <span className="text-[#C46851] mr-2">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-3 border-t border-[#E2DBD0]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#71717A] mb-2">
+                  Ingrédients
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.ingredients.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-[#F6F2EC] text-[#3F3F46] border border-[#E2DBD0]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

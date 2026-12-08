@@ -35,7 +35,6 @@ export const PROFILE = {
   role: "Développeuse Full Stack React / Node.js / PostgreSQL",
   availability:
     " Disponible immédiatement CDI/CDD - Mobile en Île-de-France et en région.",
-  location: "Île-de-France / Mobile (Morsang-sur-Orge, 91)",
   heroHeadline:
     "Je conçois des applications web et mobiles robustes, de l'architecture API à l'interface utilisateur.",
   heroSubheadline:
