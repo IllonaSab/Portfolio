@@ -42,7 +42,7 @@ export const PROFILE = {
   email: "sabouillona@gmail.com",
   github: "https://github.com/IllonaSab",
   linkedin: "https://www.linkedin.com/in/illona-saboundjian/",
-  cvUrl: "/cv.pdf",
+  cvUrl: "/CV.pdf",
 };
 
 export const PROJECTS: Project[] = [
