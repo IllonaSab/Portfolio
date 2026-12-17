@@ -191,31 +191,23 @@ export const EDUCATION = [
 
 export const STACK: StackCategory[] = [
   {
-    title: "Langages",
-    skills: ["TypeScript", "JavaScript", "SQL", "HTML5", "CSS3"],
+    title: "Front-end & Mobile : ",
+    skills: ["React.js", "React Native", "JavaScript"],
   },
   {
-    title: "Frontend & Mobile",
-    skills: ["React.js", "React Native (Expo)", "Tailwind CSS"],
+    title: "Back-end & Base de données : ",
+    skills: ["Node.js", "Express.js", "PostgreSQL"],
   },
   {
     title: "Backend & Bases de données",
     skills: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM"],
   },
   {
-    title: "IA",
-    skills: ["Mistral AI API", "Claude", "Microsoft Copilot Studio"],
+    title: "IA & API / Paiement : ",
+    skills: [" Mistral AI API", "Stripe"],
   },
   {
-    title: "Sécurité & Paiement",
-    skills: ["Authentification", "JWT", "Stripe"],
-  },
-  {
-    title: "Outils, Design & Déploiement",
-    skills: ["GitHub", "Vercel", "Figma"],
-  },
-  {
-    title: "Explorées en projet & Intégrations",
-    skills: ["Angular", "Next.js", "GraphQL", "Stripe", "OAuth"],
+    title: "Déploiement, Versioning & Design :",
+    skills: [" GitHub", "Vercel", "Figma"],
   },
 ];
