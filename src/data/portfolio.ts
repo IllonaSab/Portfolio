@@ -199,10 +199,6 @@ export const STACK: StackCategory[] = [
     skills: ["Node.js", "Express.js", "PostgreSQL"],
   },
   {
-    title: "Backend & Bases de données",
-    skills: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM"],
-  },
-  {
     title: "IA & API / Paiement : ",
     skills: [" Mistral AI API", "Stripe"],
   },
